@@ -1,13 +1,13 @@
 "use strict";
 
-const express = require("express");
+const { Router } = require("subservience");
 
 const imageMapHandler = require("../handler/imageMap"),
       indexPageHandler = require("../handler/page/index");
 
 const { IMAGE_MAP_PATH, INDEX_PAGE_PATH } = require("../paths");
 
-const defaultRouter = express.Router();
+const defaultRouter = new Router();
 
 defaultRouter.get(IMAGE_MAP_PATH, imageMapHandler);
 

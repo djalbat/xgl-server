@@ -1,11 +1,11 @@
 "use strict";
 
-const express = require("express");
+const { App } = require("subservience");
 
 const defaultRouter = require("./router/default");
 
-const server = express(); ///
+const app = new App();
 
-server.use(defaultRouter);
+app.use(defaultRouter);
 
-server.listen(8888);
+app.listen(8888);

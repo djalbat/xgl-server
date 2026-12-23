@@ -39,7 +39,9 @@ export default function imageMapPNG(names, imageDirectoryPath, overlayImageSize,
       imageMap.getBuffer(MIME_PNG, (error, buffer) => {
         response.setHeader(CONTENT_TYPE, MIME_PNG);
 
-        response.send(buffer);
+        response.write(buffer);
+
+        response.end();
       });
     }, context);
   });
